@@ -1,0 +1,27 @@
+server:
+  port: 18080
+
+spring:
+  application:
+    name: microservicio-searchmovie
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=CineDb;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: Str0ng!Passw0rd_2026  # ← CAMBIAR AQUÍ
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

@@ -1,0 +1,16 @@
+spring.application.name=searchmovie
+
+server.port=18080
+
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+# Opción A: instancia default en 1433 (lo más común)
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=CineDb;encrypt=true;trustServerCertificate=true;integratedSecurity=true;
+
+# NO pongas username/password para Integrated Security
+# spring.datasource.username=
+# spring.datasource.password=
+
+# Recomendado para evitar el error de dialect si algo falla al bootstrap (y es correcto para SQL Server)
+spring.jpa.database-platform=org.hibernate.dialect.SQLServerDialect
+spring.jpa.hibernate.ddl-auto=none
